@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Surprise for Patutie 💙</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, serif;
+  background: linear-gradient(145deg,
+    #071b39, #174c7c, #5d9bc9);
+  color: white;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  color: #ffffff;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .25; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.3); }
+}
+
+.card {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 480px;
+  padding: 38px 25px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 28px;
+  background: rgba(12,43,77,.75);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 15px 50px rgba(0,0,0,.3);
+}
+
+.moon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  color: #c9eaff;
+  font-size: 30px;
+}
+
+#message {
+  font-size: 18px;
+  line-height: 1.8;
+  min-height: 125px;
+  color: #f0f8ff;
+  animation: reveal 1s ease;
+}
+
+button {
+  border: none;
+  padding: 14px 28px;
+  border-radius: 30px;
+  background: #b9e1ff;
+  color: #123958;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.06);
+  background: white;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.floating {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  animation: floatUp 7s linear forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.final {
+  font-size: 25px;
+  color: #c9eaff;
+  animation: reveal 1.5s ease;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="card">
+
+  <div class="moon">🌙✨</div>
+
+  <h1 id="heading">Hey Patutie! 💙</h1>
+
+  <p id="message">
+    Someone has prepared a tiny surprise
+    just for you. Ready to open it? ⭐
+  </p>
+
+  <button id="nextBtn" onclick="nextMessage()">
+    Open Your Surprise ✨
+  </button>
+
+</div>
+
+<script>
+
+const messages = [
+
+{
+heading: "A Little Hello! 🌸",
+text: "Hey Patuti, Before we step into another year, I just want to say that every little moment I've spent with you has been genuinely special. The conversations, the laughs, the random talks and even the simplest moments have given me memories that I'll always cherish. I don't know how to put it into words, but I'm really glad our paths crossed. Some people make ordinary days feel a little more beautiful, and you've been one of them! 🖤"
+},
+
+{
+heading: "A Happy Reminder ☁️",
+text: "Here's a little reminder for you: No matter how important your work, responsibilities or goals are, nothing is more important than your health. Please don't forget to take care of yourself while chasing everything you want in life. Take breaks, get enough rest and never push yourself beyond what you can handle. Your well-being matters more than any deadline, meeting or achievement. So please, promise me you'll take good care of yourself"
+},
+
+{
+heading: "A Wish Just For You ⭐",
+text: "As we welcome 2027, I wish you a year filled with happiness, endless opportunities, beautiful surprises and countless reasons to smile. May every dream you've been quietly working towards come true, and may life surprise you in the most wonderful ways. I hope this year brings you success, peace, good health and all the little things that make your heart happy. And selfishly, I hope it brings us many more beautiful moments together. You deserve all the golden things life has to offer. Happy New Year! ❤️"
+},
+
+{
+heading: "One Last Little Note 💌",
+text: "And lastly, there's something I really want to say. I'm sorry if anything I've ever said or done has hurt you or made you feel bad, even unintentionally. That was never my intention.
+
+I genuinely wish that 2027 brings you everything your heart wishes for and everything you've been working so hard to achieve. I hope you never have to compromise on your happiness and always find reasons to keep going.
+
+And remember, no matter what happens, through the good days and the difficult ones, I'll be there for you. You don't have to figure everything out alone. I may not always have the perfect words, but I'll always wish the best for you.
+
+Some people are special, not because everything is perfect, but because their presence simply matters. And you are one of those people. ❤️"
+}
+
+];
+
+let current = -1;
+
+function nextMessage() {
+
+  current++;
+
+  const heading =
+    document.getElementById("heading");
+
+  const message =
+    document.getElementById("message");
+
+  const button =
+    document.getElementById("nextBtn");
+
+  if (current < messages.length) {
+
+    heading.innerText =
+      messages[current].heading;
+
+    message.style.animation = "none";
+    void message.offsetWidth;
+
+    message.style.animation = "reveal 1s ease";
+
+    message.innerText =
+      messages[current].text;
+
+    button.innerText =
+      current === messages.length - 1
+      ? "One Last Surprise 💙"
+      : "NEXT ➜";
+
+  } else {
+
+    heading.innerText = "Happy New Year 2027!";
+
+    message.innerHTML = `
+      <div class="final">
+        💙 Patutie 💙
+        <br><br>
+        Here's to new beginnings,
+        beautiful adventures,
+        endless laughter and
+        a year full of happiness!
+        <br><br>
+        Keep shining, always! ⭐
+        <br><br>
+        With lots of good wishes,
+        <br>
+        Happy New Year! ✨
+      </div>
+    `;
+
+    button.style.display = "none";
+
+    document.body.style.background =
+      "linear-gradient(145deg,#102c50,#347cb4,#8fc9ed)";
+
+    createFloatingStars();
+  }
+
+}
+
+function createFloatingStars() {
+
+  const symbols = ["💙", "✨", "⭐", "🌟", "☁️"];
+
+  for (let i = 0; i < 45; i++) {
+
+    const item = document.createElement("div");
+
+    item.className = "floating";
+
+    item.innerText =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    item.style.left = Math.random() * 100 + "vw";
+
+    item.style.animationDelay =
+      Math.random() * 4 + "s";
+
+    item.style.fontSize =
+      (14 + Math.random() * 22) + "px";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 12000);
+  }
+
+}
+
+function createStars() {
+
+  const container =
+    document.getElementById("stars");
+
+  for (let i = 0; i < 65; i++) {
+
+    const star = document.createElement("span");
+
+    star.className = "star";
+    star.innerText = "✦";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+
+    star.style.fontSize =
+      (8 + Math.random() * 12) + "px";
+
+    star.style.animationDelay =
+      Math.random() * 3 + "s";
+
+    container.appendChild(star);
+  }
+
+}
+
+createStars();
+
+</script>
+
+</body>
+</html>
